@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="auth-page">
+    <div class="auth-card">
+        <div class="auth-card-header">
+            <h2>Create Account</h2>
+            <p class="support-text">Join now and manage your daily tasks with ease.</p>
+        </div>
+
+        <form class="auth-form" method="POST">
+            <label class="auth-field">
+                <input type="text" name="username" placeholder="Full Name" required>
+            </label>
+            <label class="auth-field">
+                <input type="email" name="email" placeholder="Email" required>
+            </label>
+            <label class="auth-field">
+                <input type="password" name="password" placeholder="Password" required>
+            </label>
+
+            <label class="checkbox-field">
+                <input type="checkbox" required>
+                I accept the terms of the agreement
+            </label>
+
+            <button class="auth-button" type="submit">Sign Up</button>
+        </form>
+
+        <div class="auth-footer">
+            Already have an account? <a href="/login">Log in</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

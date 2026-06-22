@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="auth-page">
+    <div class="auth-card dashboard-card">
+        <div class="auth-card-header">
+            <h2>📝 To-Do App</h2>
+            <div class="support-text">Organize your tasks easily.</div>
+        </div>
+
+        <div class="dashboard-actions">
+            <a class="action-button btn-blue" href="/">📋 View Tasks</a>
+
+            <button id="show-add" class="action-button btn-green" type="button">✚ Add Task</button>
+
+            <a class="action-button btn-yellow" href="#tasks">✔ Complete Task</a>
+
+            <a class="action-button btn-red" href="#tasks">✖ Delete Task</a>
+
+            <a class="action-button btn-gray" href="/logout">📥 Exit</a>
+        </div>
+
+        <form id="add-form" class="auth-form add-form" action="/add" method="POST" style="display:none;">
+            <div class="auth-field">
+                <input type="text" name="title" placeholder="Enter task..." required>
+            </div>
+            <button class="auth-button" type="submit">Add Task</button>
+        </form>
+
+        <hr class="muted-sep">
+
+        <section id="tasks" class="task-list">
+            <h3 class="tasks-heading">{{ session['username'] }}'s Tasks</h3>
+            <ul>
+                {% for task in tasks %}
+                <li class="task-item">
+                    <span class="task-title {% if task['status'] == 'Completed' %}completed{% endif %}">
+                        {{ task['title'] }}
+                    </span>
+
+                    <div class="task-actions">
+                        {% if task['status'] != 'Completed' %}
+                            <a class="small-link" href="/update/{{ task['id'] }}">Mark done</a>
+                        {% endif %}
+                        <a class="small-link" href="/delete/{{ task['id'] }}">Delete</a>
+                    </div>
+                </li>
+                {% endfor %}
+            </ul>
+        </section>
+    </div>
+</div>
+
+<script>
+document.getElementById('show-add')?.addEventListener('click', function() {
+    const f = document.getElementById('add-form');
+    if (!f) return;
+    f.style.display = f.style.display === 'none' ? 'block' : 'none';
+});
+</script>
+
+{% endblock %}
